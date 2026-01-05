@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Colaborador, ColaboradorFormData } from "@/types/colaborador";
 import { toast } from "sonner";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL;
+const API_BASE = ((import.meta.env.VITE_API_BASE_URL ?? '/api') as string).replace(/\/$/, '');
 
 
 export function useColaboradores() {
